@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNA Compiler — Research Laboratory</title>
+<style>
+:root{
+ --bg:#0d1117;--panel:#151b23;--line:#29323d;
+ --text:#edf2f7;--muted:#94a3b8;--accent:#70e1bd;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:14px system-ui,-apple-system,sans-serif}
+main{max-width:1050px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid var(--line);padding-bottom:20px}
+.logo{font-size:23px;font-weight:700;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+small,.muted{color:var(--muted)}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent)}
+h1{font-size:32px;letter-spacing:-1.5px;margin:12px 0}
+h2{font-size:17px;margin:0 0 18px}
+p{line-height:1.7;color:var(--muted)}
+.hero{padding:30px 0 20px}
+.panel{background:var(--panel);border:1px solid var(--line);
+border-radius:16px;padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);
+padding:15px;border-radius:12px}
+.stat strong{display:block;font-size:23px;margin-top:8px}
+button,.upload{display:block;border:0;border-radius:9px;
+background:var(--accent);color:#09251d;font-weight:700;
+padding:14px 18px;cursor:pointer;text-align:center;width:100%;
+font-size:14px;margin-top:12px}
+button.secondary{background:transparent;color:var(--text);
+border:1px solid var(--line)}
+button:disabled{opacity:.35;cursor:not-allowed}
+input[type=file]{display:none}
+textarea{width:100%;min-height:160px;background:var(--bg);
+color:var(--accent);border:1px solid var(--line);border-radius:10px;
+padding:14px;resize:vertical;font:13px monospace;line-height:1.7}
+#preview{overflow-wrap:anywhere;font:14px monospace;
+line-height:1.8;max-height:190px;overflow:auto}
+.hash{font:11px monospace;overflow-wrap:anywhere;color:var(--muted)}
+#status{padding:12px 0;color:var(--accent)}
+#helix{width:100%;height:100px}
+footer{padding:20px 0;color:var(--muted);font-size:11px}
+@media(max-width:650px){
+ main{padding:18px}.grid{grid-template-columns:1fr}
+ h1{font-size:29px}.stat{padding:10px}
+ .stat strong{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo">dna<span>compiler.</span></div>
+<small>LAB / 01</small>
+</header>
+
+<section class="hero">
+<div class="eyebrow">MOLECULAR INFORMATION SYSTEMS</div>
+<h1>Beyond binary.</h1>
+<p>Encode digital information into synthetic DNA sequences.
+Reconstruct, verify and explore the future of data storage.</p>
+<canvas id="helix"></canvas>
+</section>
+
+<section class="stats">
+<div class="stat"><small>Input bytes</small><strong id="bytes">0</strong></div>
+<div class="stat"><small>Nucleotides</small><strong id="bases">0</strong></div>
+<div class="stat"><small>Bits / base</small><strong>2.0</strong></div>
+</section>
+
+<p id="status" role="status">Laboratory ready.</p>
+
+<div class="grid">
+<section class="panel">
+<div class="eyebrow">01 / ENCODE</div>
+<h2>Digital to DNA</h2>
+<p>Select a photograph, document or any digital file up to 5 MB.</p>
+<label class="upload" for="source">Select source file</label>
+<input type="file" id="source">
+<p id="filename">No file selected</p>
+<button id="encode" disabled>Compile DNA sequence</button>
+<button class="secondary" id="save" disabled>Export DNA archive</button>
+</section>
+
+<section class="panel">
+<div class="eyebrow">02 / DECODE</div>
+<h2>DNA to digital</h2>
+<p>Import a DNACompiler archive to reconstruct the original file.</p>
+<label class="upload" for="archive">Import DNA archive</label>
+<input type="file" id="archive" accept=".dna,.json">
+<button id="decode" disabled>Reconstruct original file</button>
+<p id="integrity">Integrity verification pending.</p>
+</section>
+</div>
+
+<section class="panel">
+<div class="eyebrow">03 / SEQUENCE ANALYSIS</div>
+<h2>Nucleotide sequence</h2>
+<div id="preview" class="muted">Your compiled sequence will appear here.</div>
+<canvas id="composition" style="width:100%;height:65px;margin-top:15px"></canvas>
+<p id="gc">GC content: —</p>
+<button class="secondary" id="copy" disabled>Copy DNA sequence</button>
+</section>
+
+<section class="panel">
+<div class="eyebrow">04 / VERIFICATION</div>
+<h2>File integrity</h2>
+<p>SHA-256 fingerprint</p>
+<div class="hash" id="hash">Awaiting source file.</div>
+</section>
+
+<footer>
+DNACompiler · V1.0 · Experimental software laboratory<br>
+Digital simulation only. No physical DNA synthesis is performed.
+</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const alphabet="ACGT";
+const colors={A:"#70e1bd",C:"#79a9ff",G:"#e5bd79",T:"#ed849a"};
+let sourceFile=null;
+let encoded=null;
+let imported=null;
+
+function status(message){
+ $("status").textContent=message;
+}
+
+async function sha256(bytes){
+ const hash=await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(hash))
+ .map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+function encodeDNA(bytes){
+ const chunks=[];
+ for(let start=0;start<bytes.length;start+=16384){
+  let part="";
+  const end=Math.min(start+16384,bytes.length);
+  for(let i=start;i<end;i++){
+   const b=bytes[i];
+   part+=alphabet[(b>>6)&3]+alphabet[(b>>4)&3]
+   +alphabet[(b>>2)&3]+alphabet[b&3];
+  }
+  chunks.push(part);
+ }
+ return chunks.join("");
+}
+
+function decodeDNA(dna){
+ if(typeof dna!=="string"||dna.length%4!==0||
+ /[^ACGT]/.test(dna)){
+  throw new Error("Invalid DNA sequence.");
+ }
+ const bytes=new Uint8Array(dna.length/4);
+ for(let i=0;i<dna.length;i+=4){
+  let b=0;
+  for(let j=0;j<4;j++){
+   b=(b<<2)|alphabet.indexOf(dna[i+j]);
+  }
+  bytes[i/4]=b;
+ }
+ return bytes;
+}
+
+function download(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;
+ document.body.appendChild(a);
+ a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function analyze(dna){
+ const counts={A:0,C:0,G:0,T:0};
+ for(const base of dna)counts[base]++;
+ $("bases").textContent=dna.length.toLocaleString();
+ $("bytes").textContent=(dna.length/4).toLocaleString();
+ $("gc").textContent="GC content: "+
+ (dna.length?100*(counts.G+counts.C)/dna.length:0).toFixed(2)+"%";
+
+ const preview=$("preview");
+ preview.replaceChildren();
+ for(const base of dna.slice(0,480)){
+  const span=document.createElement("span");
+  span.textContent=base;
+  span.style.color=colors[base];
+  preview.appendChild(span);
+ }
+ if(dna.length>480){
+  preview.append(" … [preview]");
+ }
+
+ const canvas=$("composition");
+ canvas.width=canvas.clientWidth*2;
+ canvas.height=130;
+ const ctx=canvas.getContext("2d");
+ const width=canvas.width;
+ let x=0;
+ for(const base of alphabet){
+  const w=dna.length?width*counts[base]/dna.length:0;
+  ctx.fillStyle=colors[base];
+  ctx.fillRect(x,10,w,32);
+  x+=w;
+ }
+ let i=0;
+ for(const base of alphabet){
+  ctx.fillStyle=colors[base];
+  ctx.font="22px system-ui";
+  const percent=dna.length?100*counts[base]/dna.length:0;
+  ctx.fillText(base+" "+percent.toFixed(1)+"%",i*width/4,92);
+  i++;
+ }
+}
+
+$("source").onchange=e=>{
+ sourceFile=e.target.files[0];
+ encoded=null;
+ $("save").disabled=true;
+ $("copy").disabled=true;
+ $("encode").disabled=!sourceFile;
+ $("filename").textContent=sourceFile?
+ sourceFile.name:"No file selected";
+};
+
+$("encode").onclick=async()=>{
+ try{
+  if(!sourceFile)return;
+  if(sourceFile.size>5*1024*1024){
+   throw new Error("Select a file smaller than 5 MB.");
+  }
+  $("encode").disabled=true;
+  status("Compiling sequence...");
+  await new Promise(r=>setTimeout(r,30));
+  const bytes=new Uint8Array(await sourceFile.arrayBuffer());
+  const hash=await sha256(bytes);
+  const dna=encodeDNA(bytes);
+  encoded={
+   format:"DNACompiler-1",
+   filename:sourceFile.name,
+   mime:sourceFile.type,
+   size:bytes.length,
+   sha256:hash,
+   dna:dna
+  };
+  analyze(dna);
+  $("hash").textContent=hash;
+  $("save").disabled=false;
+  $("copy").disabled=false;
+  status("Compilation complete. DNA archive ready.");
+ }catch(e){status(e.message)}
+ finally{$("encode").disabled=false}
+};
+
+$("save").onclick=()=>{
+ if(!encoded)return;
+ download(new Blob([JSON.stringify(encoded)],
+ {type:"application/json"}),encoded.filename+".dna");
+};
+
+$("copy").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(encoded.dna);
+  status("DNA sequence copied.");
+ }catch(e){status("Clipboard unavailable. Export the archive instead.")}
+};
+
+$("archive").onchange=async e=>{
+ imported=null;
+ $("decode").disabled=true;
+ $("integrity").textContent="Integrity verification pending.";
+ try{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(file.size>25*1024*1024)throw new Error("Archive too large.");
+  const data=JSON.parse(await file.text());
+  if(data.format!=="DNACompiler-1"||
+  typeof data.dna!=="string"||
+  typeof data.filename!=="string"||
+  !/^[a-f0-9]{64}$/.test(data.sha256)){
+   throw new Error("Unsupported archive.");
+  }
+  imported=data;
+  $("decode").disabled=false;
+  status("DNA archive imported.");
+ }catch(e){status(e.message)}
+};
+
+$("decode").onclick=async()=>{
+ try{
+  if(!imported)return;
+  const bytes=decodeDNA(imported.dna);
+  const hash=await sha256(bytes);
+  analyze(imported.dna);
+  $("hash").textContent=hash;
+  if(hash!==imported.sha256||bytes.length!==imported.size){
+   $("integrity").textContent="FAILED — archive is corrupted.";
+   throw new Error("Integrity verification failed.");
+  }
+  $("integrity").textContent="VERIFIED — exact original bytes recovered.";
+  const safeName=imported.filename.replace(/[\/\\]/g,"_");
+  download(new Blob([bytes],
+  {type:"application/octet-stream"}),safeName);
+  status("Reconstruction successful.");
+ }catch(e){status(e.message)}
+};
+
+const helix=$("helix");
+const ctx=helix.getContext("2d");
+function draw(t){
+ const w=helix.clientWidth;
+ if(helix.width!==w*2){helix.width=w*2;helix.height=200}
+ ctx.setTransform(2,0,0,2,0,0);
+ ctx.clearRect(0,0,w,100);
+ for(let x=8;x<w;x+=12){
+  const phase=x*.035+t*.001;
+  const y1=50+30*Math.sin(phase);
+  const y2=50-30*Math.sin(phase);
+  ctx.strokeStyle="#344c49";
+  ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x,y2);ctx.stroke();
+  for(const [y,color] of [[y1,"#70e1bd"],[y2,"#79a9ff"]]){
+   ctx.fillStyle=color;
+   ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
+  }
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
