@@ -3,69 +3,51 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DNACompiler — Molecular Storage Laboratory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNACompiler V5 — Research Laboratory</title>
 <style>
 :root{
- --bg:#0d1117;
- --panel:#151b23;
- --line:#29323d;
- --text:#edf2f7;
- --muted:#94a3b8;
- --accent:#70e1bd;
- --danger:#ff8295;
+ --bg:#0c1015;
+ --panel:#141a21;
+ --border:#29333d;
+ --text:#edf3f7;
+ --muted:#91a0af;
+ --mint:#72e2bd;
+ --blue:#83aaff;
+ --red:#ff8292;
 }
 *{box-sizing:border-box}
 body{
  margin:0;
  background:var(--bg);
  color:var(--text);
- font:14px system-ui,-apple-system,sans-serif;
+ font:14px system-ui,sans-serif;
 }
-main{
- max-width:1100px;
- margin:auto;
- padding:24px;
-}
+main{max-width:1100px;margin:auto;padding:22px}
 header{
  display:flex;
- justify-content:space-between;
  align-items:center;
- border-bottom:1px solid var(--line);
- padding-bottom:20px;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ padding:12px 0 22px;
 }
-.logo{
- font-size:24px;
- font-weight:750;
- letter-spacing:-1.2px;
-}
-.logo span{color:var(--accent)}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:var(--mint)}
 small,.muted{color:var(--muted)}
+h1{font-size:38px;letter-spacing:-2px;margin:10px 0}
+h2{font-size:19px;letter-spacing:-.5px;margin:0 0 16px}
+p{color:var(--muted);line-height:1.7}
+.hero{padding:30px 0 20px}
 .eyebrow{
+ color:var(--mint);
  font-size:10px;
  letter-spacing:2px;
- color:var(--accent);
- margin-bottom:10px;
+ margin-bottom:12px;
 }
-h1{
- font-size:38px;
- letter-spacing:-1.8px;
- margin:12px 0;
-}
-h2{
- font-size:19px;
- letter-spacing:-.4px;
- margin:0 0 16px;
-}
-p{
- line-height:1.7;
- color:var(--muted);
-}
-.hero{padding:30px 0 20px}
 .panel{
  background:var(--panel);
- border:1px solid var(--line);
- border-radius:16px;
+ border:1px solid var(--border);
+ border-radius:15px;
  padding:20px;
  margin-bottom:16px;
 }
@@ -77,13 +59,14 @@ p{
 .stats{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:12px;
+ gap:10px;
+ margin-bottom:18px;
 }
 .stat{
  background:var(--panel);
- border:1px solid var(--line);
- padding:15px;
+ border:1px solid var(--border);
  border-radius:12px;
+ padding:15px;
 }
 .stat strong{
  display:block;
@@ -92,831 +75,874 @@ p{
  overflow-wrap:anywhere;
 }
 button,.upload{
- display:block;
- border:0;
- border-radius:9px;
- background:var(--accent);
- color:#09251d;
- font-weight:700;
- padding:15px 18px;
- cursor:pointer;
- text-align:center;
  width:100%;
- font-size:14px;
+ display:block;
+ background:var(--mint);
+ color:#09241c;
+ border:0;
+ border-radius:8px;
+ padding:14px;
+ font-size:13px;
+ font-weight:750;
+ text-align:center;
+ cursor:pointer;
  margin-top:12px;
 }
 button.secondary{
  background:transparent;
+ border:1px solid var(--border);
  color:var(--text);
- border:1px solid var(--line);
 }
-button:disabled{
- opacity:.35;
- cursor:not-allowed;
-}
+button:disabled{opacity:.35;cursor:not-allowed}
 input[type=file]{display:none}
-#preview{
+input[type=range]{width:100%;accent-color:var(--mint)}
+select,input[type=number]{
+ width:100%;
+ background:var(--bg);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:12px;
+ margin:8px 0 16px;
+}
+label{font-size:13px;color:var(--muted)}
+#status{
+ color:var(--mint);
+ min-height:48px;
+ padding:12px 0;
  overflow-wrap:anywhere;
- font:14px monospace;
+}
+.progress{
+ height:4px;
+ background:var(--border);
+ border-radius:4px;
+ overflow:hidden;
+}
+#progress{height:100%;width:0;background:var(--mint)}
+.sequence{
+ font:13px monospace;
  line-height:1.9;
- max-height:190px;
+ overflow-wrap:anywhere;
+ max-height:160px;
  overflow:auto;
+ background:var(--bg);
+ border-radius:8px;
+ padding:14px;
 }
 .hash{
  font:11px monospace;
  overflow-wrap:anywhere;
  color:var(--muted);
 }
-#status{
- padding:12px 0;
- color:var(--accent);
- min-height:45px;
-}
-#helix{
- width:100%;
- height:100px;
-}
-.progress{
- height:5px;
- border-radius:10px;
- background:var(--line);
- overflow:hidden;
- margin:15px 0;
-}
-#progressBar{
- height:100%;
- width:0;
- background:var(--accent);
- transition:width .15s;
-}
-.fileinfo{
- overflow-wrap:anywhere;
- font-size:13px;
-}
-.composition{
- display:flex;
- height:14px;
- overflow:hidden;
- border-radius:4px;
- margin:20px 0 12px;
- background:var(--line);
-}
-.composition div{height:100%}
-.legend{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:6px;
- font-size:12px;
-}
-#photo{
+img{
  display:none;
  width:100%;
- max-height:320px;
+ max-height:280px;
  object-fit:contain;
+ background:var(--bg);
+ border-radius:8px;
+ margin-top:15px;
+}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{
+ text-align:left;
+ padding:12px 8px;
+ border-bottom:1px solid var(--border);
+}
+th{color:var(--muted);font-weight:500}
+.scroll{overflow-x:auto}
+.good{color:var(--mint)}
+.bad{color:var(--red)}
+canvas{width:100%;height:220px}
+#helix{height:90px}
+.result{
+ background:var(--bg);
+ border:1px solid var(--border);
+ padding:16px;
  border-radius:10px;
  margin-top:15px;
- background:var(--bg);
+ line-height:1.8;
+ overflow-wrap:anywhere;
 }
 footer{
- padding:20px 0;
  color:var(--muted);
  font-size:11px;
  line-height:1.8;
+ padding:20px 0;
 }
 @media(max-width:650px){
- main{padding:18px}
+ main{padding:16px}
  .grid{grid-template-columns:1fr;gap:0}
  h1{font-size:32px}
  .stat{padding:11px}
- .stat strong{font-size:18px}
- .stat small{font-size:11px}
+ .stat strong{font-size:17px}
 }
 </style>
 </head>
 <body>
 <main>
-
 <header>
  <div class="logo">dna<span>compiler.</span></div>
- <small>LAB / 1.1</small>
+ <small>RESEARCH / 5.0</small>
 </header>
 
 <section class="hero">
- <div class="eyebrow">
- MOLECULAR INFORMATION SYSTEMS
- </div>
- <h1>Beyond binary.</h1>
+ <div class="eyebrow">MOLECULAR INFORMATION SYSTEMS</div>
+ <h1>Information beyond silicon.</h1>
  <p>
- Encode digital information into synthetic DNA sequences.
- Reconstruct, verify and explore the future of data storage.
+ Experimental laboratory for DNA encoding,
+ simulated degradation, error correction
+ and verified digital reconstruction.
  </p>
  <canvas id="helix"></canvas>
 </section>
 
-<section class="stats">
+<div class="stats">
  <div class="stat">
-  <small>Input bytes</small>
-  <strong id="bytes">0</strong>
+  <small>Source size</small>
+  <strong id="sourceSize">0 B</strong>
  </div>
  <div class="stat">
-  <small>Nucleotides</small>
-  <strong id="bases">0</strong>
+  <small>DNA bases</small>
+  <strong id="baseCount">0</strong>
  </div>
  <div class="stat">
   <small>Bits / base</small>
-  <strong>2.0</strong>
+  <strong id="density">—</strong>
  </div>
-</section>
-
-<div class="progress">
- <div id="progressBar"></div>
 </div>
 
-<div id="status" role="status">
- Laboratory ready.
+<div class="progress"><div id="progress"></div></div>
+<div id="status">Research laboratory ready.</div>
+
+<div class="grid">
+<section class="panel">
+ <div class="eyebrow">01 / COMPILER</div>
+ <h2>Encode information</h2>
+
+ <label class="upload" for="file">Select source file</label>
+ <input id="file" type="file">
+ <p id="fileName">No source selected. Maximum 20 MiB.</p>
+ <img id="originalImage" alt="Original photograph">
+
+ <label>Encoding algorithm</label>
+ <select id="codec">
+  <option value="raw">Standard — 2 bits/base</option>
+  <option value="hamming">Hamming SECDED — 1 bit/base</option>
+  <option value="repeat">Triple redundancy — 0.67 bits/base</option>
+ </select>
+
+ <button id="encode">Compile DNA</button>
+ <button id="export" class="secondary">Export clean DNA archive</button>
+ <button id="fasta" class="secondary">Export FASTA sequence</button>
+</section>
+
+<section class="panel">
+ <div class="eyebrow">02 / DEGRADATION</div>
+ <h2>Mutation simulator</h2>
+
+ <label>Damage probability per base</label>
+ <h2 id="rateLabel">1.00%</h2>
+ <input id="rate" type="range"
+ min="0" max="20" step=".05" value="1">
+
+ <label>Mutation type</label>
+ <select id="mutation">
+  <option value="sub">Substitution</option>
+  <option value="del">Deletion</option>
+  <option value="ins">Insertion</option>
+  <option value="mix">Mixed mutations</option>
+ </select>
+
+ <label>Random experiment seed</label>
+ <input id="seed" type="number" value="2026">
+
+ <button id="damage">Simulate DNA damage</button>
+ <button id="recover">Attempt recovery</button>
+ <button id="damagedExport" class="secondary">
+ Export damaged archive
+ </button>
+
+ <div class="result" id="damageResult">
+ No experiment performed.
+ </div>
+</section>
 </div>
 
 <div class="grid">
-
 <section class="panel">
- <div class="eyebrow">01 / ENCODE</div>
- <h2>Digital to DNA</h2>
- <p>
- Select a photograph, document or digital file up to 20 MB.
- Original quality is preserved.
- </p>
-
- <label class="upload" for="source">
- Select source file
- </label>
- <input type="file" id="source">
-
- <p class="fileinfo" id="filename">
- No file selected
- </p>
-
- <img id="photo" alt="Source preview">
-
- <button id="encode" disabled>
- Compile DNA sequence
- </button>
-
- <button class="secondary" id="save" disabled>
- Export DNA archive
- </button>
+ <div class="eyebrow">03 / MOLECULAR ANALYSIS</div>
+ <h2>Sequence inspector</h2>
+ <small>Original sequence preview</small>
+ <div class="sequence" id="cleanPreview">—</div>
+ <br>
+ <small>Damaged sequence preview</small>
+ <div class="sequence" id="damagedPreview">—</div>
+ <div id="composition" class="result">
+ Awaiting compilation.
+ </div>
 </section>
 
 <section class="panel">
- <div class="eyebrow">02 / DECODE</div>
- <h2>DNA to digital</h2>
- <p>
- Import a DNA archive and reconstruct the exact original file.
- </p>
-
+ <div class="eyebrow">04 / RECONSTRUCTION</div>
+ <h2>Recovery laboratory</h2>
  <label class="upload" for="archive">
  Import DNA archive
  </label>
- <input type="file" id="archive" accept=".dna,.json">
-
- <p class="fileinfo" id="archiveName">
- No archive selected
- </p>
-
- <button id="decode" disabled>
- Reconstruct original file
+ <input id="archive" type="file" accept=".dna,.json">
+ <p id="archiveName">No external archive selected.</p>
+ <button id="restore">Decode imported archive</button>
+ <button id="download" class="secondary">
+ Download verified recovered file
  </button>
-
- <p id="integrity">
- Integrity verification pending.
- </p>
+ <div class="result" id="verification">
+ SHA-256 verification pending.
+ </div>
+ <img id="recoveredImage" alt="Verified recovered photograph">
 </section>
-
 </div>
 
 <section class="panel">
- <div class="eyebrow">03 / SEQUENCE ANALYSIS</div>
- <h2>Nucleotide sequence</h2>
+ <div class="eyebrow">05 / EXPERIMENTAL RESEARCH</div>
+ <h2>Algorithm benchmark</h2>
+ <p>
+ Compare the three algorithms across several
+ mutation probabilities using repeated,
+ seeded experiments.
+ </p>
 
- <div id="preview" class="muted">
- Your compiled sequence will appear here.
+ <label>Trials per algorithm and damage rate</label>
+ <select id="trials">
+  <option value="3">3 trials — quick</option>
+  <option value="10" selected>10 trials — standard</option>
+  <option value="30">30 trials — extended</option>
+ </select>
+
+ <button id="benchmark">Run comparative benchmark</button>
+ <p id="benchmarkNote">
+ Uses the first 4 KiB of your source file.
+ </p>
+ <canvas id="chart"></canvas>
+ <div class="scroll">
+ <table>
+  <thead>
+   <tr>
+    <th>Algorithm</th>
+    <th>Damage</th>
+    <th>Exact recovery</th>
+    <th>Byte accuracy</th>
+    <th>Bits/base</th>
+   </tr>
+  </thead>
+  <tbody id="results"></tbody>
+ </table>
  </div>
-
- <div class="composition" id="composition"></div>
- <div class="legend" id="legend"></div>
-
- <p id="gc">GC content: —</p>
- <p id="storage">Sequence size: —</p>
-
- <button class="secondary" id="copy" disabled>
- Copy DNA sequence
- </button>
 </section>
 
 <section class="panel">
- <div class="eyebrow">04 / VERIFICATION</div>
- <h2>File integrity</h2>
- <p>SHA-256 fingerprint</p>
- <div class="hash" id="hash">
- Awaiting source file.
+ <div class="eyebrow">06 / RESEARCH OUTPUT</div>
+ <h2>Experiment documentation</h2>
+ <p>Original SHA-256 fingerprint</p>
+ <div class="hash" id="hash">—</div>
+ <button id="report" class="secondary">
+ Download research report
+ </button>
+ <button id="csv" class="secondary">
+ Export benchmark CSV
+ </button>
+ <button id="selftest" class="secondary">
+ Run system self-test
+ </button>
+ <div class="result" id="testResult">
+ Self-test not yet performed.
  </div>
 </section>
 
 <footer>
- DNACompiler · V1.1 · Experimental research laboratory<br>
- Private, local processing. No files are uploaded.<br>
- Digital simulation only. No physical DNA synthesis.
+ DNACompiler V5 · Salaton Saiyuah<br>
+ Computational DNA storage research prototype.<br>
+ Local browser processing. No physical DNA synthesis.<br>
+ Mutation probabilities are simulated, not measured
+ biological aging rates.
 </footer>
-
 </main>
 
 <script>
+"use strict";
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
+const BASES="ACGT";
+const MAX=20*1024*1024;
+const PROTECTED_MAX=5*1024*1024;
+const MAX_ARCHIVE=85*1024*1024;
 
-const MAX_FILE = 20 * 1024 * 1024;
-const MAX_ARCHIVE = 85 * 1024 * 1024;
+let file=null;
+let source=null;
+let clean=null;
+let damaged=null;
+let imported=null;
+let recovered=null;
+let experiment=null;
+let rows=[];
+let busy=false;
+let imageURLs={};
 
-const alphabet = "ACGT";
-
-const colors = {
- A:"#70e1bd",
- C:"#79a9ff",
- G:"#e5bd79",
- T:"#ed849a"
+const names={
+ raw:"Standard",
+ hamming:"Hamming SECDED",
+ repeat:"Triple redundancy"
 };
 
-let sourceFile = null;
-let encoded = null;
-let imported = null;
-let busy = false;
-let photoURL = null;
+const palette={
+ A:"#72e2bd",
+ C:"#83aaff",
+ G:"#e6bc7d",
+ T:"#ff8292"
+};
 
-const lookup = Array.from(
- {length:256},
- (_,b) =>
- alphabet[(b>>6)&3] +
- alphabet[(b>>4)&3] +
- alphabet[(b>>2)&3] +
- alphabet[b&3]
-);
-
-const reverse = new Int16Array(128);
-reverse.fill(-1);
-reverse[65]=0;
-reverse[67]=1;
-reverse[71]=2;
-reverse[84]=3;
-
-function status(message,error=false){
- $("status").textContent=message;
- $("status").style.color=
- error?"#ff8295":"#70e1bd";
+function say(text,error=false){
+ $("status").textContent=text;
+ $("status").style.color=error?"#ff8292":"#72e2bd";
 }
 
-function progress(value){
- $("progressBar").style.width=
- Math.max(0,Math.min(100,value))+"%";
+function progress(p){
+ $("progress").style.width=
+ Math.max(0,Math.min(100,p))+"%";
 }
 
 function pause(){
- return new Promise(resolve=>setTimeout(resolve,0));
+ return new Promise(r=>setTimeout(r,0));
 }
 
-function setBusy(value){
- busy=value;
- $("source").disabled=value;
- $("archive").disabled=value;
- $("encode").disabled=value||!sourceFile;
- $("decode").disabled=value||!imported;
- $("save").disabled=value||!encoded;
- $("copy").disabled=value||!encoded;
+function size(n){
+ if(n<1024)return n+" B";
+ if(n<1048576)return (n/1024).toFixed(2)+" KiB";
+ return (n/1048576).toFixed(2)+" MiB";
 }
 
-function formatSize(bytes){
- if(bytes<1024)return bytes+" B";
- if(bytes<1024*1024)
- return (bytes/1024).toFixed(1)+" KB";
- return (bytes/(1024*1024)).toFixed(2)+" MB";
+function setBusy(v){
+ busy=v;
+ document.querySelectorAll("button,input,select")
+ .forEach(el=>el.disabled=v);
 }
 
-async function sha256(bytes){
- if(!window.crypto||!crypto.subtle){
-  throw new Error(
-   "Secure browser connection required. Open the HTTPS GitHub Pages link."
-  );
+async function run(task){
+ if(busy)return;
+ setBusy(true);
+ try{
+  await task();
+ }catch(e){
+  say(e.message||String(e),true);
+ }finally{
+  setBusy(false);
  }
- const hash=await crypto.subtle.digest(
-  "SHA-256",bytes
- );
- return Array.from(new Uint8Array(hash))
- .map(x=>x.toString(16).padStart(2,"0"))
- .join("");
 }
 
-async function encodeDNA(bytes){
+function save(data,name,type){
+ const blob=data instanceof Blob?
+ data:new Blob([data],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
 
+async function hash(bytes){
+ const result=await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(result))
+ .map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+function rng(seed){
+ let s=(Number(seed)>>>0)||1;
+ return ()=>{
+  s^=s<<13;
+  s^=s>>>17;
+  s^=s<<5;
+  return (s>>>0)/4294967296;
+ };
+}
+
+function showImage(id,blob){
+ if(imageURLs[id])URL.revokeObjectURL(imageURLs[id]);
+ const img=$(id);
+ img.style.display="none";
+ if(blob&&blob.type.startsWith("image/")){
+  imageURLs[id]=URL.createObjectURL(blob);
+  img.src=imageURLs[id];
+  img.style.display="block";
+ }
+}
+
+function rawEncode(b){
+ return BASES[(b>>6)&3]+
+ BASES[(b>>4)&3]+
+ BASES[(b>>2)&3]+
+ BASES[b&3];
+}
+
+function rawDecode(s){
+ let b=0;
+ for(let i=0;i<4;i++){
+  const n=BASES.indexOf(s[i]);
+  if(n<0)return -1;
+  b=(b<<2)|n;
+ }
+ return b;
+}
+
+// Extended Hamming (8,4) SECDED.
+// Four data bits, three parity bits,
+// one overall parity bit.
+
+function hammingEncode(n){
+ const b=new Uint8Array(9);
+ b[3]=(n>>3)&1;
+ b[5]=(n>>2)&1;
+ b[6]=(n>>1)&1;
+ b[7]=n&1;
+
+ b[1]=b[3]^b[5]^b[7];
+ b[2]=b[3]^b[6]^b[7];
+ b[4]=b[5]^b[6]^b[7];
+
+ for(let i=1;i<=7;i++)b[8]^=b[i];
+
+ let result=0;
+ for(let i=1;i<=8;i++)result=(result<<1)|b[i];
+ return result;
+}
+
+function hammingDecode(value){
+ const b=new Uint8Array(9);
+
+ for(let i=8;i>=1;i--){
+  b[i]=value&1;
+  value>>=1;
+ }
+
+ const s1=b[1]^b[3]^b[5]^b[7];
+ const s2=b[2]^b[3]^b[6]^b[7];
+ const s4=b[4]^b[5]^b[6]^b[7];
+
+ const syndrome=s1+2*s2+4*s4;
+
+ let parity=0;
+ for(let i=1;i<=8;i++)parity^=b[i];
+
+ let corrected=0;
+ let failed=0;
+
+ if(syndrome&&parity){
+  b[syndrome]^=1;
+  corrected=1;
+ }else if(!syndrome&&parity){
+  b[8]^=1;
+  corrected=1;
+ }else if(syndrome&&!parity){
+  failed=1;
+ }
+
+ return {
+  value:(b[3]<<3)|(b[5]<<2)|(b[6]<<1)|b[7],
+  corrected,
+  failed
+ };
+}
+
+function majority(a,b,c){
+ if(a===b||a===c)return a;
+ if(b===c)return b;
+ return null;
+}
+
+const lookup={
+ raw:Array.from({length:256},(_,b)=>rawEncode(b)),
+ hamming:Array.from({length:256},(_,b)=>
+  rawEncode(hammingEncode(b>>4))+
+  rawEncode(hammingEncode(b&15))
+ ),
+ repeat:Array.from({length:256},(_,b)=>
+  [...rawEncode(b)].map(c=>c.repeat(3)).join("")
+ )
+};
+
+function width(codec){
+ if(codec==="raw")return 4;
+ if(codec==="hamming")return 8;
+ if(codec==="repeat")return 12;
+ throw new Error("Unknown encoding algorithm.");
+}
+
+async function encodeBytes(bytes,codec,ui=false){
  const chunks=[];
- const counts={A:0,C:0,G:0,T:0};
- const block=65536;
+ const table=lookup[codec];
+ const block=32768;
 
  for(let start=0;start<bytes.length;start+=block){
-
   const end=Math.min(start+block,bytes.length);
   const part=new Array(end-start);
 
+  for(let i=start;i<end;i++)part[i-start]=table[bytes[i]];
+
+  chunks.push(part.join(""));
+
+  if(ui){
+   progress(end/Math.max(1,bytes.length)*95);
+   await pause();
+  }
+ }
+
+ return chunks.join("");
+}
+
+async function decodeDNA(dna,codec,length,ui=false){
+ const w=width(codec);
+
+ if(dna.length!==length*w){
+  return {
+   bytes:null,
+   corrected:0,
+   failed:1,
+   reason:"Sequence length mismatch. Insertions or deletions disrupted alignment."
+  };
+ }
+
+ const bytes=new Uint8Array(length);
+ let corrected=0;
+ let failed=0;
+
+ for(let i=0;i<length;i++){
+  const s=dna.slice(i*w,(i+1)*w);
+
+  if(codec==="raw"){
+   const b=rawDecode(s);
+   if(b<0)failed++;
+   else bytes[i]=b;
+  }
+
+  if(codec==="repeat"){
+   let seq="";
+   for(let j=0;j<12;j+=3){
+    const a=s[j],b=s[j+1],c=s[j+2];
+    const m=majority(a,b,c);
+
+    if(m===null){
+     failed++;
+     seq+=a;
+    }else{
+     seq+=m;
+     corrected+=Number(a!==m)+
+      Number(b!==m)+Number(c!==m);
+    }
+   }
+
+   const v=rawDecode(seq);
+   if(v<0)failed++;
+   else bytes[i]=v;
+  }
+
+  if(codec==="hamming"){
+   const a=rawDecode(s.slice(0,4));
+   const b=rawDecode(s.slice(4,8));
+
+   if(a<0||b<0){
+    failed++;
+   }else{
+    const x=hammingDecode(a);
+    const y=hammingDecode(b);
+    bytes[i]=(x.value<<4)|y.value;
+    corrected+=x.corrected+y.corrected;
+    failed+=x.failed+y.failed;
+   }
+  }
+
+  if(ui&&i%32768===0){
+   progress(i/Math.max(1,length)*90);
+   await pause();
+  }
+ }
+
+ return {bytes,corrected,failed};
+}
+
+async function mutate(dna,rate,mode,seed,ui=false){
+ const random=rng(seed);
+ const chunks=[];
+ const stats={sub:0,del:0,ins:0};
+
+ for(let start=0;start<dna.length;start+=32768){
+  const end=Math.min(start+32768,dna.length);
+  const part=[];
+
   for(let i=start;i<end;i++){
+   const base=dna[i];
 
-   const b=bytes[i];
-   const sequence=lookup[b];
+   if(random()>=rate){
+    part.push(base);
+    continue;
+   }
 
-   part[i-start]=sequence;
+   const type=mode==="mix"?
+    ["sub","del","ins"][Math.floor(random()*3)]:mode;
 
-   counts[sequence[0]]++;
-   counts[sequence[1]]++;
-   counts[sequence[2]]++;
-   counts[sequence[3]]++;
+   stats[type]++;
+
+   if(type==="sub"){
+    const old=BASES.indexOf(base);
+    part.push(BASES[(old+1+Math.floor(random()*3))%4]);
+   }
+
+   if(type==="ins"){
+    part.push(base,BASES[Math.floor(random()*4)]);
+   }
+
+   // Deletion intentionally emits no base.
   }
 
   chunks.push(part.join(""));
 
-  if(start%(block*4)===0||end===bytes.length){
-
-   const percent=Math.round(
-    end/Math.max(1,bytes.length)*90
-   );
-
-   progress(percent);
-   status("Compiling DNA sequence · "+percent+"%");
+  if(ui){
+   progress(end/Math.max(1,dna.length)*95);
    await pause();
   }
  }
 
+ return {dna:chunks.join(""),stats};
+}
+
+function preview(id,dna){
+ const el=$(id);
+ el.replaceChildren();
+
+ for(const c of dna.slice(0,360)){
+  const span=document.createElement("span");
+  span.textContent=c;
+  span.style.color=palette[c]||"#ff8292";
+  el.appendChild(span);
+ }
+
+ if(dna.length>360)el.append(" …");
+}
+
+async function analyze(dna){
+ const counts={A:0,C:0,G:0,T:0};
+ let longest=0;
+ let run=0;
+ let previous="";
+
+ for(let i=0;i<dna.length;i++){
+  const c=dna[i];
+  counts[c]++;
+
+  run=c===previous?run+1:1;
+  longest=Math.max(longest,run);
+  previous=c;
+
+  if(i%524288===0)await pause();
+ }
+
+ const gc=dna.length?
+  (counts.G+counts.C)/dna.length*100:0;
+
+ $("composition").textContent=
+  "A: "+counts.A.toLocaleString()+
+  " | C: "+counts.C.toLocaleString()+
+  " | G: "+counts.G.toLocaleString()+
+  " | T: "+counts.T.toLocaleString()+
+  " | GC content: "+gc.toFixed(2)+"%"+
+  " | Longest repeated-base run: "+longest;
+
+ return {counts,gc,longest};
+}
+
+function resetRecovery(){
+ recovered=null;
+ showImage("recoveredImage",null);
+ $("verification").textContent="SHA-256 verification pending.";
+ $("verification").className="result";
+}
+
+function makeArchive(dna,codec){
  return {
-  dna:chunks.join(""),
-  counts
+  format:"DNACompiler-5",
+  filename:file.name,
+  mime:file.type,
+  size:source.length,
+  sha256:clean.sha256,
+  codec,
+  dna
  };
 }
 
-async function decodeDNA(dna){
-
- if(typeof dna!=="string"||dna.length%4!==0){
-  throw new Error("Invalid DNA sequence length.");
+function validateArchive(data){
+ if(!data||typeof data!=="object"){
+  throw new Error("Invalid archive.");
  }
 
- if(dna.length>MAX_FILE*4){
-  throw new Error("DNA sequence exceeds the supported limit.");
+ if(data.format==="DNACompiler-1"){
+  data.codec="raw";
  }
 
- const bytes=new Uint8Array(dna.length/4);
- const block=262144;
-
- for(let start=0;start<dna.length;start+=block){
-
-  const end=Math.min(start+block,dna.length);
-
-  for(let i=start;i<end;i+=4){
-
-   let b=0;
-
-   for(let j=0;j<4;j++){
-
-    const code=dna.charCodeAt(i+j);
-    const value=code<128?reverse[code]:-1;
-
-    if(value<0){
-     throw new Error("Invalid nucleotide detected.");
-    }
-
-    b=(b<<2)|value;
-   }
-
-   bytes[i/4]=b;
-  }
-
-  if(start%(block*4)===0||end===dna.length){
-
-   const percent=Math.round(
-    end/Math.max(1,dna.length)*90
-   );
-
-   progress(percent);
-   status("Reconstructing file · "+percent+"%");
-   await pause();
-  }
+ if(!["DNACompiler-1","DNACompiler-5"].includes(data.format)||
+ !["raw","hamming","repeat"].includes(data.codec)||
+ typeof data.filename!=="string"||
+ typeof data.dna!=="string"||
+ !Number.isInteger(data.size)||
+ data.size<0||data.size>MAX||
+ !/^[a-f0-9]{64}$/.test(data.sha256)){
+  throw new Error("Unsupported or invalid archive.");
  }
 
- return bytes;
+ if(data.codec!=="raw"&&data.size>PROTECTED_MAX){
+  throw new Error("Protected archive exceeds supported size.");
+ }
+
+ if(/[^ACGT]/.test(data.dna)){
+  throw new Error("Invalid DNA characters.");
+ }
+
+ return data;
 }
 
-function download(blob,name){
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
-
- a.href=url;
- a.download=name;
-
- document.body.appendChild(a);
- a.click();
- a.remove();
-
- setTimeout(
-  ()=>URL.revokeObjectURL(url),
-  60000
- );
-}
-
-function analyze(dna,counts){
-
- $("bytes").textContent=
- (dna.length/4).toLocaleString();
-
- $("bases").textContent=
- dna.length.toLocaleString();
-
- $("gc").textContent=
- "GC content: "+
- (dna.length?
-  100*(counts.G+counts.C)/dna.length:0
- ).toFixed(2)+"%";
-
- $("storage").textContent=
- "Plain-text DNA size: "+formatSize(dna.length);
-
- const preview=$("preview");
- preview.replaceChildren();
-
- for(const base of dna.slice(0,480)){
-
-  const span=document.createElement("span");
-
-  span.textContent=base;
-  span.style.color=colors[base];
-
-  preview.appendChild(span);
- }
-
- if(dna.length>480){
-  preview.append(" … [sequence preview]");
- }
-
- $("composition").replaceChildren();
- $("legend").replaceChildren();
-
- for(const base of alphabet){
-
-  const percent=dna.length?
-   100*counts[base]/dna.length:0;
-
-  const segment=document.createElement("div");
-
-  segment.style.width=percent+"%";
-  segment.style.background=colors[base];
-
-  $("composition").appendChild(segment);
-
-  const label=document.createElement("div");
-
-  label.style.color=colors[base];
-  label.textContent=
-   base+" "+percent.toFixed(1)+"%";
-
-  $("legend").appendChild(label);
- }
-}
-
-$("source").onchange=e=>{
-
- if(busy)return;
-
- sourceFile=e.target.files[0]||null;
- encoded=null;
-
- $("save").disabled=true;
- $("copy").disabled=true;
- $("encode").disabled=!sourceFile;
-
+async function restoreArchive(data){
+ resetRecovery();
  progress(0);
+ say("Decoding and verifying DNA...");
 
- if(photoURL){
-  URL.revokeObjectURL(photoURL);
-  photoURL=null;
+ const start=performance.now();
+
+ const result=await decodeDNA(
+  data.dna,data.codec,data.size,true
+ );
+
+ let verified=false;
+ let actualHash=null;
+
+ if(result.bytes){
+  actualHash=await hash(result.bytes);
+  verified=actualHash===data.sha256;
  }
 
- $("photo").style.display="none";
+ const duration=performance.now()-start;
 
- if(!sourceFile){
-  $("filename").textContent="No file selected";
-  return;
- }
+ $("verification").className=
+  "result "+(verified?"good":"bad");
 
- $("filename").textContent=
- sourceFile.name+" · "+formatSize(sourceFile.size);
+ $("verification").textContent=
+  (verified?
+   "VERIFIED — original bytes recovered.":
+   "RECOVERY FAILED — exact integrity not established.")+
+  " | Corrected units: "+result.corrected+
+  " | Detected uncorrectable units: "+result.failed+
+  " | Time: "+duration.toFixed(1)+" ms"+
+  (result.reason?" | "+result.reason:"");
 
- if(sourceFile.size>MAX_FILE){
+ if(verified){
+  const mime=/^image\/(jpeg|png|gif|webp|bmp|avif)$/
+   .test(data.mime||"")?data.mime:"application/octet-stream";
 
-  status(
-   "This file is "+formatSize(sourceFile.size)+
-   ". Maximum supported size is 20 MB.",
-   true
-  );
+  const blob=new Blob([result.bytes],{type:mime});
 
-  $("encode").disabled=true;
-  return;
- }
-
- if(sourceFile.type.startsWith("image/")){
-
-  photoURL=URL.createObjectURL(sourceFile);
-
-  $("photo").src=photoURL;
-  $("photo").style.display="block";
- }
-
- status("Source file ready for compilation.");
-};
-
-$("encode").onclick=async()=>{
-
- if(busy||!sourceFile)return;
-
- try{
-
-  if(sourceFile.size>MAX_FILE){
-   throw new Error("File exceeds the 20 MB limit.");
-  }
-
-  setBusy(true);
-  encoded=null;
-  progress(0);
-
-  status("Reading source file...");
-
-  await pause();
-
-  const file=sourceFile;
-
-  const bytes=new Uint8Array(
-   await file.arrayBuffer()
-  );
-
-  const hash=await sha256(bytes);
-
-  const result=await encodeDNA(bytes);
-
-  encoded={
-   format:"DNACompiler-1",
-   filename:file.name,
-   mime:file.type,
-   size:bytes.length,
-   sha256:hash,
-   dna:result.dna
+  recovered={
+   blob,
+   name:data.filename.replace(/[\/\\]/g,"_")
   };
 
-  analyze(result.dna,result.counts);
-
-  $("hash").textContent=hash;
-
-  progress(100);
-
-  status(
-   "Compilation successful. "+
-   result.dna.length.toLocaleString()+
-   " nucleotides generated."
-  );
-
- }catch(e){
-
-  encoded=null;
-  status("Compilation failed: "+e.message,true);
-
- }finally{
-
-  setBusy(false);
- }
-};
-
-$("save").onclick=()=>{
-
- if(!encoded||busy)return;
-
- try{
-
-  const archive=new Blob(
-   [JSON.stringify(encoded)],
-   {type:"application/json"}
-  );
-
-  download(
-   archive,
-   encoded.filename+".dna"
-  );
-
-  status("DNA archive download requested.");
-
- }catch(e){
-
-  status("Export failed: "+e.message,true);
- }
-};
-
-$("copy").onclick=async()=>{
-
- if(!encoded||busy)return;
-
- if(encoded.dna.length>1000000){
-
-  status(
-   "Sequence is too large for reliable clipboard copying. Export the DNA archive instead.",
-   true
-  );
-
-  return;
+  showImage("recoveredImage",blob);
  }
 
- try{
+ progress(100);
 
-  await navigator.clipboard.writeText(encoded.dna);
+ say(
+  verified?"Exact recovery verified by SHA-256.":
+  "Recovery unsuccessful. Original integrity check failed.",
+  !verified
+ );
 
-  status("DNA sequence copied.");
-
- }catch(e){
-
-  status(
-   "Clipboard unavailable. Export the DNA archive instead.",
-   true
-  );
- }
-};
-
-$("archive").onchange=async e=>{
-
- if(busy)return;
-
- imported=null;
- $("decode").disabled=true;
-
- $("integrity").textContent=
- "Integrity verification pending.";
-
- try{
-
-  const file=e.target.files[0];
-
-  if(!file)return;
-
-  if(file.size>MAX_ARCHIVE){
-   throw new Error("Archive exceeds 85 MB.");
-  }
-
-  setBusy(true);
-
-  $("archiveName").textContent=
-  file.name+" · "+formatSize(file.size);
-
-  status("Reading DNA archive...");
-
-  await pause();
-
-  const data=JSON.parse(await file.text());
-
-  if(
-   data.format!=="DNACompiler-1"||
-   typeof data.dna!=="string"||
-   typeof data.filename!=="string"||
-   !Number.isInteger(data.size)||
-   data.size<0||
-   data.size>MAX_FILE||
-   data.dna.length!==data.size*4||
-   !/^[a-f0-9]{64}$/.test(data.sha256)
-  ){
-   throw new Error("Invalid or unsupported DNA archive.");
-  }
-
-  imported=data;
-
-  progress(0);
-  status("DNA archive imported successfully.");
-
- }catch(e){
-
-  status("Import failed: "+e.message,true);
-
- }finally{
-
-  setBusy(false);
- }
-};
-
-$("decode").onclick=async()=>{
-
- if(!imported||busy)return;
-
- try{
-
-  setBusy(true);
-  progress(0);
-
-  const bytes=await decodeDNA(imported.dna);
-
-  status("Verifying reconstructed file...");
-
-  const hash=await sha256(bytes);
-
-  $("hash").textContent=hash;
-
-  if(
-   hash!==imported.sha256||
-   bytes.length!==imported.size
-  ){
-
-   $("integrity").textContent=
-   "FAILED — file integrity mismatch.";
-
-   $("integrity").style.color="#ff8295";
-
-   throw new Error(
-    "Archive is corrupted. Reconstruction rejected."
-   );
-  }
-
-  $("integrity").textContent=
-  "VERIFIED — exact original bytes recovered.";
-
-  $("integrity").style.color="#70e1bd";
-
-  const safeName=imported.filename
-   .replace(/[\/\\]/g,"_");
-
-  download(
-   new Blob(
-    [bytes],
-    {type:"application/octet-stream"}
-   ),
-   safeName
-  );
-
-  progress(100);
-
-  status(
-   "Reconstruction successful. SHA-256 fingerprints match."
-  );
-
- }catch(e){
-
-  status("Decoding failed: "+e.message,true);
-
- }finally{
-
-  setBusy(false);
- }
-};
-
-const helix=$("helix");
-const ctx=helix.getContext("2d");
-
-function draw(t){
-
- const w=helix.clientWidth;
-
- if(helix.width!==w*2){
-  helix.width=w*2;
-  helix.height=200;
- }
-
- ctx.setTransform(2,0,0,2,0,0);
- ctx.clearRect(0,0,w,100);
-
- for(let x=8;x<w;x+=12){
-
-  const phase=x*.035+t*.001;
-
-  const y1=50+30*Math.sin(phase);
-  const y2=50-30*Math.sin(phase);
-
-  ctx.strokeStyle="#344c49";
-  ctx.beginPath();
-  ctx.moveTo(x,y1);
-  ctx.lineTo(x,y2);
-  ctx.stroke();
-
-  for(const [y,color] of [
-   [y1,"#70e1bd"],
-   [y2,"#79a9ff"]
-  ]){
-
-   ctx.fillStyle=color;
-   ctx.beginPath();
-   ctx.arc(x,y,3,0,Math.PI*2);
-   ctx.fill();
-  }
- }
-
- requestAnimationFrame(draw);
+ return {
+  verified,
+  actualHash,
+  corrected:result.corrected,
+  failed:result.failed,
+  duration,
+  reason:result.reason||null
+ };
 }
 
-requestAnimationFrame(draw);
+$("file").onchange=()=>run(async()=>{
+ file=$("file").files[0]||null;
+ source=null;
+ clean=null;
+ damaged=null;
+ experiment=null;
+ rows=[];
+ renderRows();
+ resetRecovery();
 
-</script>
-</body>
-</html>
+ $("cleanPreview").textContent="—";
+ $("damagedPreview").textContent="—";
+ $("baseCount").textContent="0";
+ $("density").textContent="—";
+ $("hash").textContent="—";
+ $("composition").textContent="Awaiting compilation.";
+ $("damageResult").textContent="No experiment performed.";
+
+ showImage("originalImage",null);
+
+ if(!file)return;
+
+ $("fileName").textContent=file.name+" · "+size(file.size);
+ $("sourceSize").textContent=size(file.size);
+
+ if(file.size>MAX){
+  file=null;
+  throw new Error("Maximum source size is 20 MiB.");
+ }
+
+ source=new Uint8Array(await file.arrayBuffer());
+ showImage("originalImage",file);
+ say("Source ready.");
+});
+
+$("rate").oninput=()=>{
+ $("rateLabel").textContent=
+ Number($("rate").value).toFixed(2)+"%";
+};
+
+$("encode").onclick=()=>run(async()=>{
+ if(!source)throw new Error("Select a source file first.");
+
+ const codec=$("codec").value;
+
+ if(codec!=="raw"&&source.length>PROTECTED_MAX){
+  throw new Error(
+   "Protected encoding supports up to 5 MiB on this version. "+
+   "Use Standard mode for larger files."
+  );
+ }
+
+ clean=null;
+ damaged=null;
+ experiment=null;
+ resetRecovery();
+
+ $("damagedPreview").textContent="—";
+ $("damageResult").textContent="No experiment performed.";
+
+ say("Compiling "+names[codec]+" sequence...");
+ progress(0);
+
+ const start=performance.now();
+
+ const dna=await encodeBytes(source,codec,true);
+ const fingerprint=await hash(source);
+
+ clean={
+  dna,
+  codec,
+  sha256:fingerprin
